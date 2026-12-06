@@ -33,7 +33,10 @@ class DifferentialActionModelBicopter(crocoddyl.DifferentialActionModelAbstract)
         Mostly set up the hyperparameters of this model (mass, length, cost, etc).
         '''
         crocoddyl.DifferentialActionModelAbstract.__init__(
-            self, crocoddyl.StateVector(6), nu=2, nr=12, ng=2
+            # nu=2, nr=12, ng=2, nh=0, ng_T=2 (positional: crocoddyl does not take keywords here).
+            # ng_T must match the size of data.g on the terminal node, otherwise
+            # mim_solvers' CSQP reads past the (0-row) terminal Gx and segfaults.
+            self, crocoddyl.StateVector(6), 2, 12, 2, 0, 2
         )
         self.unone = np.zeros(self.nu)
 
@@ -57,7 +60,7 @@ class DifferentialActionModelBicopter(crocoddyl.DifferentialActionModelAbstract)
 
     def calc(self, data, x, u=None):
         if u is None:
-            u = model.unone
+            u = self.unone
         # Getting the state and control variables
         x1,x2,th,v1,v2,w = x
         fr,fl = u
