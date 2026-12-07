@@ -4,10 +4,15 @@
 |---|---|---|
 | `1_planning_task.ipynb` | Motion planning with RRT in 2D | none (numpy, matplotlib) |
 | `2_control_task.ipynb` | Optimal control with Crocoddyl (unicycle, bicopter) | `crocoddyl`, `meshcat`, plus the `utils/` folder of this repo |
+| `3_vla_task.ipynb` | Train, break and fix a tiny Vision-Language-Action robot (imitation learning) | `torch`, `sentence-transformers` (both preinstalled on Colab) |
 
 You can run the notebooks **locally** (option A) or in **Google Colab** (option B).
 Use Colab if you cannot install things on your machine or Jupyter does not work for you;
 it only needs a browser and a Google account.
+
+## Feedback
+
+I would be happy to hear your [feedback](https://docs.google.com/forms/d/e/1FAIpQLSe4hOZpauONLWbLK79gW1wlnoNWzednu9uPFE9qRgG4x-4R-w/viewform) about the lecture and practicals. Thanks a lot!
 
 ---
 
@@ -28,6 +33,13 @@ it only needs a browser and a Google account.
    pixi run jupyter lab
    ```
 
+**GPU (optional, for `3_vla_task.ipynb`).** The default environment uses the CPU build of PyTorch, which is
+enough (about 10 minutes for the whole VLA notebook). If you have an NVIDIA GPU with a recent driver
+(CUDA 13), use the `gpu` environment instead (about 1–2 minutes):
+```bash
+pixi run -e gpu jupyter lab
+```
+
 The reference scripts in `tp1/` can be run from the repository root, e.g.
 ```bash
 pixi run python -m tp1.unicycle_toward_origin
@@ -39,7 +51,9 @@ pixi run python -m tp1.unicycle_toward_origin
 ```bash
 pixi init
 pixi add python=3.12 pillow shapely jupyter matplotlib
-pixi add --pypi gepetuto meshcat crocoddyl mim-solvers
+pixi add --pypi gepetuto meshcat crocoddyl mim-solvers sentence-transformers
+# PyTorch: `pytorch-cpu` in the default environment, `pytorch-gpu` in the `gpu` environment
+# (see the [feature.*] and [environments] sections of pixi.toml)
 ```
 </details>
 
@@ -53,6 +67,7 @@ Either click one of these links:
 
 - [Open `1_planning_task.ipynb` in Colab](https://colab.research.google.com/github/kzorina/ucu_robotics_lab/blob/main/1_planning_task.ipynb)
 - [Open `2_control_task.ipynb` in Colab](https://colab.research.google.com/github/kzorina/ucu_robotics_lab/blob/main/2_control_task.ipynb)
+- [Open `3_vla_task.ipynb` in Colab](https://colab.research.google.com/github/kzorina/ucu_robotics_lab/blob/main/3_vla_task.ipynb)
 
 or go to [colab.research.google.com](https://colab.research.google.com), choose
 **File → Open notebook → GitHub**, paste `https://github.com/kzorina/ucu_robotics_lab`
@@ -78,6 +93,8 @@ the very top** (**+ Code**), paste the following and run it before anything else
 ```
 
 It takes about a minute. After that, run the rest of the notebook as usual.
+If the `crocoddyl` fails to import - try to Restart the session (Runtime -> Restart session)
+After this you would need to re-run `%cd /content/ucu_robotics_lab` cell
 
 **Notes**
 
@@ -91,6 +108,16 @@ It takes about a minute. After that, run the rest of the notebook as usual.
   `http://127.0.0.1:7000/static/` (printed when the viewer starts) and `viewer.jupyter_cell()`
   point to *Colab's* machine, not yours, so they **do not work in Colab**. Ignore them.
 - The matplotlib plots work the same as locally.
+
+### 4. VLA task (`3_vla_task.ipynb`)
+
+No setup needed: the notebook is self-contained, and PyTorch and `sentence-transformers` are preinstalled on Colab
+(the first cell installs `sentence-transformers` if it is missing). The first run downloads a small pretrained
+language model (~90 MB).
+
+- **Faster with a GPU:** choose **Runtime → Change runtime type → T4 GPU** before running. The whole notebook then
+  takes about 1–2 minutes instead of about 10 on the CPU. If no GPU is available, the CPU works too.
+- Training is random, so your numbers will differ a bit from your neighbour's; the conclusions should not.
 
 ### Without GitHub access
 

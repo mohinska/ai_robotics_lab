@@ -13,10 +13,25 @@ pillow = ">=13.0.0,<14"
 shapely = ">=2.2.0,<3"
 jupyter = ">=1.1.1,<2"
 matplotlib = ">=3.11.2,<4"
-pytorch-cpu = ">=2.15.0,<3"
 
 [pypi-dependencies]
 gepetuto = ">=2.0.3, <3"
 meshcat = ">=0.3.2, <0.4"
 crocoddyl = ">=3.2.1.1, <4"
 mim-solvers = ">=0.3.0, <0.4"
+sentence-transformers = ">=6.3.0, <7"
+
+# PyTorch: CPU build by default, CUDA build in the `gpu` environment
+# (use it with `pixi run -e gpu ...` or `pixi shell -e gpu`).
+[feature.cpu.dependencies]
+pytorch-cpu = ">=2.15.0,<3"
+
+[feature.gpu.system-requirements]
+cuda = "13"
+
+[feature.gpu.dependencies]
+pytorch-gpu = ">=2.15.0,<3"
+
+[environments]
+default = ["cpu"]
+gpu = ["gpu"]
