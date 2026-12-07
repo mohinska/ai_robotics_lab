@@ -1,80 +1,15 @@
 # UCU Robotics Lab
 
-| Notebook | Topic | Extra packages |
-|---|---|---|
-| `1_planning_task.ipynb` | Motion planning with RRT in 2D | none (numpy, matplotlib) |
-| `2_control_task.ipynb` | Optimal control with Crocoddyl (unicycle, bicopter) | `crocoddyl`, `meshcat`, plus the `utils/` folder of this repo |
-| `3_vla_task.ipynb` | Train, break and fix a tiny Vision-Language-Action robot (imitation learning) | `torch`, `sentence-transformers` (both preinstalled on Colab) |
-
-You can run the notebooks **locally** (option A) or in **Google Colab** (option B).
-Use Colab if you cannot install things on your machine or Jupyter does not work for you;
-it only needs a browser and a Google account.
-
-## Feedback
-
-I would be happy to hear your [feedback](https://docs.google.com/forms/d/e/1FAIpQLSe4hOZpauONLWbLK79gW1wlnoNWzednu9uPFE9qRgG4x-4R-w/viewform) about the lecture and practicals. Thanks a lot!
-
 ---
 
-## Option A: run locally with pixi
-
-1. Install [pixi](https://pixi.sh/latest/#installation):
-   ```bash
-   curl -fsSL https://pixi.sh/install.sh | sh
-   ```
-2. Clone this repository and install the environment (this reads `pixi.toml`):
-   ```bash
-   git clone https://github.com/kzorina/ucu_robotics_lab.git
-   cd ucu_robotics_lab
-   pixi install
-   ```
-3. Start Jupyter from the repository root and open a notebook:
-   ```bash
-   pixi run jupyter lab
-   ```
-
-**GPU (optional, for `3_vla_task.ipynb`).** The default environment uses the CPU build of PyTorch, which is
-enough (about 10 minutes for the whole VLA notebook). If you have an NVIDIA GPU with a recent driver
-(CUDA 13), use the `gpu` environment instead (about 1–2 minutes):
-```bash
-pixi run -e gpu jupyter lab
-```
-
-The reference scripts in `tp1/` can be run from the repository root, e.g.
-```bash
-pixi run python -m tp1.unicycle_toward_origin
-```
-
-<details>
-<summary>How the pixi environment was created (for maintainers)</summary>
-
-```bash
-pixi init
-pixi add python=3.12 pillow shapely jupyter matplotlib
-pixi add --pypi gepetuto meshcat crocoddyl mim-solvers sentence-transformers
-# PyTorch: `pytorch-cpu` in the default environment, `pytorch-gpu` in the `gpu` environment
-# (see the [feature.*] and [environments] sections of pixi.toml)
-```
-</details>
-
----
-
-## Option B: run in Google Colab
+## Run in Google Colab
 
 ### 1. Open the notebook in Colab
 
-Either click one of these links:
+[![planning](https://img.shields.io/badge/planning-Open_in_Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/mohinska/ai_robotics_lab/blob/main/1_planning_task.ipynb)
+[![control](https://img.shields.io/badge/control-Open_in_Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/mohinska/ai_robotics_lab/blob/main/2_control_task.ipynb)
+[![vla](https://img.shields.io/badge/vla-Open_in_Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/mohinska/ai_robotics_lab/blob/main/3_vla_task.ipynb)
 
-- [Open `1_planning_task.ipynb` in Colab](https://colab.research.google.com/github/kzorina/ucu_robotics_lab/blob/main/1_planning_task.ipynb)
-- [Open `2_control_task.ipynb` in Colab](https://colab.research.google.com/github/kzorina/ucu_robotics_lab/blob/main/2_control_task.ipynb)
-- [Open `3_vla_task.ipynb` in Colab](https://colab.research.google.com/github/kzorina/ucu_robotics_lab/blob/main/3_vla_task.ipynb)
-
-or go to [colab.research.google.com](https://colab.research.google.com), choose
-**File → Open notebook → GitHub**, paste `https://github.com/kzorina/ucu_robotics_lab`
-and pick the notebook.
-
-> **Save your work first:** choose **File → Save a copy in Drive** right away.
-> Otherwise your changes are lost when the Colab session ends.
 
 ### 2. Planning task (`1_planning_task.ipynb`)
 
@@ -82,8 +17,8 @@ This one needs no setup: Colab already has numpy and matplotlib. Just run the ce
 
 ### 3. Control task (`2_control_task.ipynb`)
 
-This notebook needs Crocoddyl and the helper code in `utils/`. **Insert a new code cell at
-the very top** (**+ Code**), paste the following and run it before anything else:
+This notebook needs Crocoddyl and the helper code in `utils/`. The **first code cell** of the notebook
+(`Colab setup`) clones this repository and installs the dependencies. Run it before anything else:
 
 ```python
 # --- Colab setup: get the helper code and install the dependencies ---
@@ -93,8 +28,7 @@ the very top** (**+ Code**), paste the following and run it before anything else
 ```
 
 It takes about a minute. After that, run the rest of the notebook as usual.
-If the `crocoddyl` fails to import - try to Restart the session (Runtime -> Restart session)
-After this you would need to re-run `%cd /content/ucu_robotics_lab` cell
+If `crocoddyl` fails to import, restart the session (**Runtime → Restart session**) and run the setup cell again.
 
 **Notes**
 
@@ -126,7 +60,7 @@ GitHub), then in Colab:
 
 1. **File → Upload notebook** and choose the notebook.
 2. Open the **Files** panel (folder icon on the left) and upload the ZIP file.
-3. Use this setup cell instead of the one above:
+3. In `2_control_task.ipynb`, replace the code in the setup cell with:
    ```python
    !unzip -qo /content/ucu_robotics_lab-main.zip -d /content
    %cd /content/ucu_robotics_lab-main
